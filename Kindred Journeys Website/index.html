@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kindred Journeys | Soulful Travel on Fiji's Coral Coast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --turquoise: #2A9D8F;
+      --turquoise-dark: #1E7268;
+      --turquoise-light: #E8F6F3;
+      --gold: #D4A853;
+      --gold-light: #E8C97D;
+      --sand: #F5E6D3;
+      --background: #F0FAFB;
+      --background-light: #F7FDFE;
+      --border: #D1E3E0;
+      --ocean-deep: #1A4A5E;
+      --palm-green: #2D5A4A;
+      --coral: #E76F51;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-video {
+        display: none;
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--background);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--turquoise);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--turquoise-dark);
+    }
+
+    /* Hero Video Background */
+    .hero-video-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26, 74, 94, 0.85) 0%,
+        rgba(26, 74, 94, 0.6) 40%,
+        rgba(42, 157, 143, 0.4) 100%
+      );
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      padding: 1rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease, height 0.4s ease;
+    }
+    .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn-primary:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(42, 157, 143, 0.3);
+    }
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--foreground);
+      padding: 1rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 168, 83, 0.3);
+    }
+    .btn-gold:focus-visible {
+      outline: 3px solid var(--turquoise);
+      outline-offset: 3px;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--turquoise);
+      color: var(--turquoise);
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+    .btn-outline:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover {
+      border-color: var(--turquoise);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(42, 157, 143, 0.15);
+    }
+
+    /* Impact ticker animation */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-content {
+      animation: tickerScroll 30s linear infinite;
+    }
+    .ticker-content:hover {
+      animation-play-state: paused;
+    }
+
+    /* Wave decoration */
+    .wave-decoration {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-decoration svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 80px;
+    }
+
+    /* Gallery Styles */
+    .gallery-filter-btn {
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      color: var(--foreground-muted);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+    }
+    .gallery-filter-btn:hover {
+      color: var(--turquoise);
+    }
+    .gallery-filter-btn.active {
+      color: var(--turquoise);
+      border-color: var(--turquoise);
+      background: var(--turquoise-light);
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 74, 94, 0.9) 0%, rgba(26, 74, 94, 0.3) 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-item .gallery-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      transition: all 0.4s ease;
+      width: 60px;
+      height: 60px;
+      background: var(--turquoise);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 46, 53, 0.95);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--turquoise);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .lightbox-close:hover {
+      background: var(--gold);
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: var(--turquoise);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .lightbox-nav:hover {
+      background: var(--gold);
+    }
+    .lightbox-prev {
+      left: -70px;
+    }
+    .lightbox-next {
+      right: -70px;
+    }
+    .lightbox-info {
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--white);
+    }
+
+    /* Form inputs */
+    .form-input {
+      background: var(--white);
+      border: 2px solid var(--border);
+      color: var(--foreground);
+      padding: 1rem 1.25rem;
+      transition: all 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.1);
+    }
+    .form-input::placeholder {
+      color: var(--foreground-muted);
+    }
+
+    /* Social icons */
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      color: var(--turquoise);
+    }
+    .social-icon:hover {
+      border-color: var(--turquoise);
+      background: var(--turquoise);
+      color: var(--white);
+    }
+    .social-icon:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .float-anim {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Pulse animation for impact */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    .pulse-anim {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    /* Decorative elements */
+    .deco-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    /* Map pin animation */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .map-pin {
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      background: linear-gradient(90deg, var(--turquoise), var(--gold));
+      height: 8px;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    /* Gallery Masonry */
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 16px;
+    }
+    @media (max-width: 1024px) {
+      .masonry-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 150px;
+      }
+    }
+    @media (max-width: 480px) {
+      .masonry-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+      }
+    }
+
+    .span-2 {
+      grid-row: span 2;
+    }
+    .span-col-2 {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-display text-2xl md:text-3xl font-semibold tracking-wide text-[var(--white)]" id="logo">
+        <span class="text-[var(--gold)]">Kindred</span> Journeys
+      </a>
+      
+      <!-- Desktop Nav -->
+      <ul class="hidden lg:flex items-center gap-8">
+        <!-- HOME TAB ADDED HERE -->
+        <li><a href="#hero" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Home</a></li>
+        <li><a href="#about" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">About</a></li>
+        <li><a href="#services" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Services</a></li>
+        <li><a href="#gallery" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Gallery</a></li>
+        <li><a href="#location" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Location</a></li>
+        <li><a href="#community" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Community</a></li>
+        <li><a href="#contact" class="nav-link text-sm tracking-wide text-[#FEE28F]/80 hover:text-[var(--white)] transition-colors">Contact</a></li>
+        <li><a href="#contact" class="btn-gold text-sm ml-4">Book Your Journey</a></li>
+      </ul>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 z-50" id="menuToggle" aria-label="Toggle menu">
+        <span class="w-6 h-0.5 bg-[var(--white)] transition-all duration-300 menu-line-1"></span>
+        <span class="w-6 h-0.5 bg-[var(--white)] transition-all duration-300 menu-line-2"></span>
+        <span class="w-4 h-0.5 bg-[var(--white)] transition-all duration-300 menu-line-3"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu fixed inset-0 bg-[var(--ocean-deep)] z-40 lg:hidden" id="mobileMenu">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      <!-- HOME TAB ADDED HERE -->
+      <a href="#hero" class="font-display text-3xl text-[#FEE28F]mobile-link">Home</a>
+      <a href="#about" class="font-display text-3xl text-[#FEE28F]mobile-link">About</a>
+      <a href="#services" class="font-display text-3xl text-[#FEE28F]mobile-link">Services</a>
+      <a href="#gallery" class="font-display text-3xl text-[#FEE28F]mobile-link">Gallery</a>
+      <a href="#location" class="font-display text-3xl text-[#FEE28F]mobile-link">Location</a>
+      <a href="#community" class="font-display text-3xl text-[#FEE28F]mobile-link">Community</a>
+      <a href="#contact" class="font-display text-3xl text-[#FEE28F]mobile-link">Contact</a>
+      <a href="#contact" class="btn-gold mt-4 mobile-link">Book Your Journey</a>
+    </div>
+  </div>
+
+  <!-- Hero Section with Sea View Video Background -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="hero">
+    <!-- Video Background - Sea View -->
+    <div class="hero-video-container">
+      <video 
+        class="hero-video" 
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        poster="E:\Assesment 1 - Practical Observation\Kindred Journeys Website\globe 2.avif"
+      >
+        <!-- Updated Sea View Video Source -->
+        <source src="https://v.ftcdn.net/05/32/85/05/700_F_532850531_Wu50cP0RHZjzW8rjSU7eACTXTrVqclzY_ST.mp4" type="video/mp4">
+        <source src="https://v.ftcdn.net/05/32/85/05/700_F_532850531_Wu50cP0RHZjzW8rjSU7eACTXTrVqclzY_ST.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Fallback Image for no-video -->
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('E:\Assesment 1 - Practical Observation\Kindred Journeys Website\globe 2.avif'); display: none;" id="fallbackBg"></div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute top-32 right-20 w-40 h-40 border-2 border-[var(--gold)]/30 rounded-full float-anim hidden lg:block"></div>
+    <div class="absolute bottom-32 left-20 w-24 h-24 border-2 border-[var(--turquoise)]/40 float-anim hidden lg:block" style="animation-delay: -2s;"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
+      <p class="reveal font-script text-5xl md:text-6xl text-[var(--gold)] mb-4">Bula!</p>
+      <p class="reveal reveal-delay-1 text-[var(--turquoise-light)] tracking-[0.3em] text-sm mb-6 uppercase">Welcome to Fiji's West Coast</p>
+      <h1 class="reveal reveal-delay-2 font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] mb-8 text-[var(--white)]">
+        Where Travel Meets <span class="italic text-[var(--gold)]">Soul</span>
+      </h1>
+      <p class="reveal font-script text-3xl text-[var(--gold)] mb-2">
+        We bridge the gap between conscious travelers and the true heart of Fijian culture. Every journey supports local communities and preserves the pristine beauty of the West Coast.
+      </p>
+      <div class="reveal reveal-delay-4 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#services" class="btn-primary">Explore Our Journeys</a>
+        <a href="#gallery" class="btn-outline border-[var(--white)] text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--ocean-deep)]">View Gallery</a>
+      </div>
+    </div>
+
+    <!-- Wave Decoration -->
+    <div class="wave-decoration">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#F0FAFB"></path>
+      </svg>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal reveal-delay-5 z-10">
+      <span class="text-xs tracking-widest text-[var(--white)]/60">DISCOVER</span>
+      <div class="w-px h-12 bg-gradient-to-b from-[var(--gold)] to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- Impact Ticker -->
+  <section class="bg-[var(--turquoise-dark)] py-4 overflow-hidden">
+    <div class="ticker-wrapper relative">
+      <div class="ticker-content flex items-center gap-16 whitespace-nowrap" id="ticker">
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="font-semibold">12,847 Travelers Connected</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="font-semibold">48 Villages Supported</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span class="font-semibold">15 Years of Impact</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="font-semibold">23 Partner Communities</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="font-semibold">12,847 Travelers Connected</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="font-semibold">48 Villages Supported</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span class="font-semibold">15 Years of Impact</span>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--white)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="font-semibold">23 Partner Communities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section: The Soul of the Journey -->
+  <section class="py-24 md:py-32 bg-[var(--background)]" id="about">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Image -->
+        <div class="reveal relative">
+          <div class="aspect-[4/5] overflow-hidden rounded-sm">
+            <img src="https://th.bing.com/th/id/R.fc86d228dfb63e12bfe03271a5001983?rik=x9qmxwGd7Bs8nA&pid=ImgRaw&r=0"
+                 alt="Traditional Fijian village ceremony" 
+                 class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -bottom-6 -right-6 bg-[var(--sand)] p-6 max-w-xs hidden md:block border-l-4 border-[var(--gold)]">
+            <p class="font-display text-xl italic text-[var(--foreground)]">"To understand Fiji is to understand Vanua. We invite you to walk with us, not just on our land, but within our soul."</p>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div>
+          <p class="reveal font-script text-3xl text-[var(--turquoise)] mb-2">Our Philosophy</p>
+          <div class="deco-line mb-6 reveal reveal-delay-1"></div>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-semibold mb-6">
+            The <span class="italic text-[var(--turquoise)]">Vanua</span> Philosophy
+          </h2>
+          <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg leading-relaxed mb-6">
+            Central to everything we do is the concept of <strong class="text-[var(--foreground)]">Vanua</strong>. In the Fijian worldview, Vanua is the sacred, inseparable bond between the land, the people, and the spirit.
+          </p>
+          <div class="reveal reveal-delay-3 space-y-4 mb-8">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-[var(--turquoise-light)] flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4 class="font-display text-xl font-semibold text-[var(--foreground)]">The Land</h4>
+                <p class="text-[var(--foreground-muted)] text-sm">Guardians of the West Coast's pristine fringing reefs and lush valleys.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-[var(--turquoise-light)] flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h4 class="font-display text-xl font-semibold text-[var(--foreground)]">The People</h4>
+                <p class="text-[var(--foreground-muted)] text-sm">Direct-to-Community model ensuring your journey fuels local prosperity.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-[var(--turquoise-light)] flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-display text-xl font-semibold text-[var(--foreground)]">The Spirit</h4>
+                <p class="text-[var(--foreground-muted)] text-sm">Honoring traditions from the Sevusevu ceremony to the Meke.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#services" class="reveal reveal-delay-4 btn-primary inline-block">Begin Your Journey</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Transparency Dashboard -->
+  <section class="py-24 md:py-32 bg-[var(--background-light)]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="reveal font-script text-3xl text-[var(--gold)] mb-2">Real Change</p>
+        <div class="deco-line mx-auto mb-6 reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold">
+          Impact <span class="italic text-[var(--turquoise)]">Transparency</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg max-w-2xl mx-auto mt-6">
+          Every booking creates ripples of positive change. See exactly where your contribution goes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Livelihood Support -->
+        <div class="reveal card p-8">
+          <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[var(--foreground)]">Livelihood Support</h3>
+          <p class="text-[var(--foreground-muted)] text-sm mb-6">Direct income generated for village-led cooperatives and local businesses.</p>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Community Income</span>
+                <span class="font-semibold text-[var(--turquoise)]">$847,000</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Jobs Created</span>
+                <span class="font-semibold text-[var(--turquoise)]">234</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conservation -->
+        <div class="reveal reveal-delay-1 card p-8">
+          <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.25 18c-.19 1.553-1.25 2.8-2.25 4"/><path d="M2 22 17 7"/></svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[var(--foreground)]">Conservation Funding</h3>
+          <p class="text-[var(--foreground-muted)] text-sm mb-6">Coral fragments planted and mangroves restored along the coast.</p>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Coral Planted</span>
+                <span class="font-semibold text-[var(--turquoise)]">12,450</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 68%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Mangroves Restored</span>
+                <span class="font-semibold text-[var(--turquoise)]">8,200</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 58%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cultural Preservation -->
+        <div class="reveal reveal-delay-2 card p-8">
+          <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[var(--foreground)]">Cultural Preservation</h3>
+          <p class="text-[var(--foreground-muted)] text-sm mb-6">Support for local artisans, weavers, and traditional storytellers.</p>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Artisans Supported</span>
+                <span class="font-semibold text-[var(--turquoise)]">156</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 78%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-[var(--foreground-muted)]">Cultural Programs</span>
+                <span class="font-semibold text-[var(--turquoise)]">42</span>
+              </div>
+              <div class="bg-[var(--border)] rounded-full h-2">
+                <div class="progress-bar" style="width: 65%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: The Fiji Collection -->
+  <section class="py-24 md:py-32 bg-[var(--background)]" id="services">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="reveal font-script text-3xl text-[var(--gold)] mb-2">Curated Experiences</p>
+        <div class="deco-line mx-auto mb-6 reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold">
+          The Fiji <span class="italic text-[var(--turquoise)]">Collection</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg max-w-2xl mx-auto mt-6">
+          Soulful itineraries designed to connect you deeply with the heart of Fiji.
+        </p>
+      </div>
+
+      <!-- Experience Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Coral Coast Immersion -->
+        <div class="reveal card overflow-hidden group">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.h71fRI6xzLe3NUAA7hsnQgHaEU?pid=ImgDet&w=474&h=276&rs=1&o=7&rm=3"
+                 alt="Coral Coast beach" 
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-[var(--turquoise)] text-[var(--white)] px-3 py-1 text-sm font-medium">
+              Most Popular
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="text-[var(--foreground-muted)] text-sm">5 Days</span>
+              <span class="text-[var(--border)] mx-2">|</span>
+              <span class="text-[var(--foreground-muted)] text-sm">Nadi to Sigatoka</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Coral Coast Immersion</h3>
+            <p class="text-[var(--foreground-muted)] text-sm mb-4">Village stays, kava ceremonies, and hidden waterfall treks through the Sigatoka Valley.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl text-[var(--turquoise)]">From $1,299</span>
+              <a href="#contact" class="text-[var(--turquoise)] font-semibold text-sm hover:text-[var(--turquoise-dark)] transition-colors flex items-center gap-1">
+                View Details
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mamanuca Islands -->
+        <div class="reveal reveal-delay-1 card overflow-hidden group">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0f/80/72/0d.jpg" 
+                 alt="Mamanuca Islands" 
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-[var(--palm-green)] text-[var(--white)] px-3 py-1 text-sm font-medium">
+              Eco-Certified
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="text-[var(--foreground-muted)] text-sm">4 Days</span>
+              <span class="text-[var(--border)] mx-2">|</span>
+              <span class="text-[var(--foreground-muted)] text-sm">Island Hopping</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Mamanuca Escape</h3>
+            <p class="text-[var(--foreground-muted)] text-sm mb-4">Snorkel pristine reefs, support marine conservation, and sleep under the stars on eco-resorts.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl text-[var(--turquoise)]">From $1,599</span>
+              <a href="#contact" class="text-[var(--turquoise)] font-semibold text-sm hover:text-[var(--turquoise-dark)] transition-colors flex items-center gap-1">
+                View Details
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yasawa Islands -->
+        <div class="reveal reveal-delay-2 card overflow-hidden group">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://th.bing.com/th/id/OIP.2llNox5R7H4Mc8K6mz8gBgHaHa?w=189&h=189&c=7&r=0&o=7&pid=1.7&rm=3"
+                 alt="Yasawa Islands" 
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="text-[var(--foreground-muted)] text-sm">7 Days</span>
+              <span class="text-[var(--border)] mx-2">|</span>
+              <span class="text-[var(--foreground-muted)] text-sm">Remote Adventure</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Yasawa Discovery</h3>
+            <p class="text-[var(--foreground-muted)] text-sm mb-4">Journey to remote villages, ancient caves, and the famous Blue Lagoon with local guides.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl text-[var(--turquoise)]">From $2,199</span>
+              <a href="#contact" class="text-[var(--turquoise)] font-semibold text-sm hover:text-[var(--turquoise-dark)] transition-colors flex items-center gap-1">
+                View Details
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bespoke Journey Builder -->
+      <div class="mt-16 bg-[var(--ocean-deep)] rounded-sm p-8 md:p-12 reveal">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="font-display text-3xl md:text-4xl text-[var(--white)] mb-4">Create Your <span class="italic text-[var(--gold)]">Bespoke Journey</span></h3>
+            <p class="text-[var(--white)]/70 mb-6">Tell us your interests, and we'll craft a personalized itinerary that connects you with the soul of Fiji. From cultural immersions to conservation projects.</p>
+            <ul class="space-y-3 text-[var(--white)]/80 text-sm mb-6">
+              <li class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                Tailored to your interests and pace
+              </li>
+              <li class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                Direct community connections
+              </li>
+              <li class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                Flexible group sizes (solo to large groups)
+              </li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-gold text-center">Start Planning</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="py-24 md:py-32 bg-[var(--background-light)]" id="gallery">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <p class="reveal font-script text-3xl text-[var(--gold)] mb-2">Visual Journey</p>
+        <div class="deco-line mx-auto mb-6 reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold">
+          Explore <span class="italic text-[var(--turquoise)]">Fiji</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg max-w-2xl mx-auto mt-6">
+          Immerse yourself in the breathtaking beauty of Fiji's islands, reefs, and vibrant culture.
+        </p>
+      </div>
+
+      <!-- Gallery Filter Tabs -->
+      <div class="reveal flex flex-wrap justify-center gap-2 mb-12" id="galleryFilters">
+        <button class="gallery-filter-btn active" data-filter="all">All</button>
+        <button class="gallery-filter-btn" data-filter="islands">Islands</button>
+        <button class="gallery-filter-btn" data-filter="culture">Culture</button>
+        <button class="gallery-filter-btn" data-filter="ocean">Ocean</button>
+        <button class="gallery-filter-btn" data-filter="villages">Villages</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="masonry-grid" id="galleryGrid">
+        <!-- Image 1 - Large -->
+        <div class="gallery-item span-2 reveal" data-category="islands">
+          <img src="https://media.istockphoto.com/id/2159430708/photo/fiji-from-above.jpg?s=612x612&w=0&k=20&c=PRmrqecJ-FxcF4pRjk5kcCx5uwZc5qhMjSMEKUinKk4=" alt="Aerial view of Fiji islands" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Mamanuca Archipelago</p>
+            <p class="text-sm text-[var(--white)]/70">Aerial paradise view</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="gallery-item reveal reveal-delay-1" data-category="culture">
+          <img src="https://th.bing.com/th/id/OIP.XyqtkSDnTX1ccjTCqngtnAHaE_?w=273&h=184&c=7&r=0&o=7&pid=1.7&rm=3" alt="Fijian cultural ceremony" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Kava Ceremony</p>
+            <p class="text-sm text-[var(--white)]/70">Traditional welcome</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="gallery-item reveal reveal-delay-2" data-category="ocean">
+          <img src="data:image/webp;base64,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" alt="Crystal clear ocean water" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Crystal Waters</p>
+            <p class="text-sm text-[var(--white)]/70">Turquoise lagoon</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="gallery-item reveal" data-category="villages">
+          <img src="https://th.bing.com/th/id/OIP.2wUDNfDWXt37HR4-CGPYaQHaE7?w=226&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Traditional Fijian village" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Village Life</p>
+            <p class="text-sm text-[var(--white)]/70">Authentic community</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="gallery-item span-col-2 reveal reveal-delay-1" data-category="ocean">
+          <img src="https://farandawayadventures.com/wp-content/uploads/2024/11/faaded22thumbnail.jpeg" alt="Coral reef underwater" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Living Reefs</p>
+            <p class="text-sm text-[var(--white)]/70">Underwater paradise</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 6 -->
+        <div class="gallery-item span-2 reveal reveal-delay-2" data-category="islands">
+          <img src="https://cdn.wallpapersafari.com/81/68/RLnxM1b.webp" alt="Beach sunset Fiji" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Sunset Beaches</p>
+            <p class="text-sm text-[var(--white)]/70">Golden hour magic</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 7 -->
+        <div class="gallery-item reveal" data-category="culture">
+          <img src="https://i.pinimg.com/736x/94/fc/c1/94fcc15d3506dcae7ef472c7d719cd7e.jpg" alt="Fijian dancing" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Meke</p>
+            <p class="text-sm text-[var(--white)]/70">Traditional performance</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 8 -->
+        <div class="gallery-item reveal reveal-delay-1" data-category="villages">
+          <img src="https://live.staticflickr.com/4129/4976194123_b5851a75e6_b.jpg" alt="Fijian village landscape" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Highland Villages</p>
+            <p class="text-sm text-[var(--white)]/70">Mountain retreats</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 9 -->
+        <div class="gallery-item reveal reveal-delay-2" data-category="ocean">
+          <img src="https://www.epicsurf.net.au/wp-content/uploads/2020/07/9140cloudbreak-tavarua.jpg" alt="Ocean waves Fiji" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Pacific Swells</p>
+            <p class="text-sm text-[var(--white)]/70">Ocean adventures</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 10 -->
+        <div class="gallery-item span-col-2 reveal" data-category="islands">
+          <img src="https://www.fijivacations.com/wp-content/uploads/2014/12/Laucala-peninsula-aerial.jpg" alt="Tropical island paradise" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Private Islands</p>
+            <p class="text-sm text-[var(--white)]/70">Exclusive escapes</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 11 -->
+        <div class="gallery-item reveal reveal-delay-1" data-category="culture">
+          <img src="https://www.greatdestinationweddings.com.au/wp-content/uploads/2023/02/Castaway-Island-Resort-Fiji-Wedding-1024x683.jpg" alt="Fijian wedding celebration" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Celebrations</p>
+            <p class="text-sm text-[var(--white)]/70">Joyful gatherings</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+
+        <!-- Image 12 -->
+        <div class="gallery-item reveal reveal-delay-2" data-category="villages">
+          <img src="https://traveladvo.com/wp-content/uploads/2023/09/Nadina-Fijian-Restaurant-%E2%80%94-Denarau-Island-654x420.jpg" alt="Fijian countryside" class="w-full h-full object-cover">
+          <div class="gallery-overlay">
+            <p class="font-display text-xl text-[var(--white)]">Fijian Food</p>
+            <p class="text-sm text-[var(--white)]/70">Fijian Food</p>
+          </div>
+          <div class="gallery-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <img src="" alt="Gallery image" id="lightboxImage">
+      <button class="lightbox-nav lightbox-next" aria-label="Next image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="lightbox-info">
+        <p class="font-display text-xl" id="lightboxTitle"></p>
+        <p class="text-sm opacity-70" id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Section -->
+  <section class="py-24 md:py-32 bg-[var(--background)]" id="location">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="reveal font-script text-3xl text-[var(--turquoise)] mb-2">Our Home</p>
+        <div class="deco-line mx-auto mb-6 reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold">
+          Islands & <span class="italic text-[var(--turquoise)]">Coast</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg max-w-2xl mx-auto mt-6">
+          Operating from Nadi to Sigatoka, from Port Denarau to the Mamanuca's and the beautiful Yasawa Groups, connecting you with partner villages and protected eco-zones.
+        </p>
+      </div>
+      <!-- Map Area -->
+      <div class="reveal relative aspect-[16/9] md:aspect-[21/9] bg-[var(--ocean-deep)] rounded-sm overflow-hidden mb-12">
+        <img src="https://i.pinimg.com/736x/62/6a/dc/626adc4faee89ba6ff7bc5f9cd60ba5d.jpg" 
+             alt="Fiji aerial view" 
+             class="w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-r from-[var(--ocean-deep)]/80 via-transparent to-[var(--ocean-deep)]/80"></div>
+        <!-- Legend -->
+        <div class="absolute bottom-4 left-4 bg-[var(--white)]/90 p-4 rounded-sm">
+          <p class="font-display text-lg mb-2 text-[var(--foreground)]">Impact Zones</p>
+          <div class="flex items-center gap-2 text-xs text-[var(--foreground-muted)]">
+            <div class="w-3 h-3 bg-[var(--gold)] rounded-full"></div>
+            <span>Gateway Hub</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-[var(--foreground-muted)]">
+            <div class="w-3 h-3 bg-[var(--turquoise)] rounded-full"></div>
+            <span>Partner Villages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Section -->
+  <section class="py-24 md:py-32 bg-[var(--sand)]" id="community">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="reveal font-script text-3xl text-[var(--turquoise)] mb-2">Shared Stories</p>
+        <div class="deco-line mx-auto mb-6 reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold">
+          Kindred <span class="italic text-[var(--turquoise)]">Spirits</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] text-lg max-w-2xl mx-auto mt-6">
+          Stories from travelers who became part of our Fijian family.
+        </p>
+      </div>
+      <div class="bg-[var(--white)] border border-[var(--border)] p-8 md:p-12">
+        <h3 class="font-display text-2xl md:text-3xl mb-6 text-center">Current <span class="italic text-[var(--turquoise)]">Projects</span></h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mx-auto mb-4 pulse-anim">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.25 18c-.19 1.553-1.25 2.8-2.25 4"/><path d="M2 22 17 7"/></svg>
+            </div>
+            <h4 class="font-display text-xl mb-2">Reef Restoration</h4>
+            <p class="text-sm text-[var(--foreground-muted)]">New coral nursery established in Namaka. 2,400 fragments planted this quarter.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mx-auto mb-4 pulse-anim" style="animation-delay: 0.5s;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 8a2 2 0 0 0-2-2c-1.5 0-2 1-2 2"/><path d="M12 8a2 2 0 0 1 2-2c1.5 0 2 1 2 2"/></svg>
+            </div>
+            <h4 class="font-display text-xl mb-2">Organic Farming</h4>
+            <p class="text-sm text-[var(--foreground-muted)]">Sigatoka Valley cooperative launched. 15 farms transitioned to sustainable methods.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-[var(--turquoise-light)] rounded-full flex items-center justify-center mx-auto mb-4 pulse-anim" style="animation-delay: 1s;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--turquoise)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h4 class="font-display text-xl mb-2">Education Fund</h4>
+            <p class="text-sm text-[var(--foreground-muted)]">47 students supported with school supplies and uniforms across partner villages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-24 md:py-32 bg-[var(--background)]" id="contact">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div>
+          <p class="reveal font-script text-3xl text-[var(--gold)] mb-2">Get in Touch</p>
+          <div class="deco-line mb-6 reveal reveal-delay-1"></div>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl font-semibold mb-6">
+            Connect With <span class="italic text-[var(--turquoise)]">Us</span>
+          </h2>
+          <p class="reveal reveal-delay-2 text-[var(--foreground-muted)] mb-10">
+            Ready to start your soulful journey? Reach out and let's craft something meaningful together.
+          </p>
+          <form class="space-y-6" id="contactForm">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="reveal reveal-delay-2">
+                <label for="name" class="sr-only">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Full Name" required class="form-input w-full">
+              </div>
+              <div class="reveal reveal-delay-2">
+                <label for="email" class="sr-only">Email</label>
+                <input type="email" id="email" name="email" placeholder="Email Address" required class="form-input w-full">
+              </div>
+            </div>
+            <div class="reveal reveal-delay-3">
+              <label for="message" class="sr-only">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your dream Fijian experience..." class="form-input w-full resize-none"></textarea>
+            </div>
+            <button type="submit" class="reveal reveal-delay-5 btn-primary w-full md:w-auto">Send Inquiry</button>
+          </form>
+        </div>
+        <div class="lg:pl-16">
+          <div class="reveal mb-12">
+            <h3 class="font-display text-2xl mb-4">Our Home Base</h3>
+            <address class="text-[var(--foreground-muted)] not-italic leading-relaxed">
+              <strong class="text-[var(--foreground)]">Nadi Office</strong><br>
+              Queens Road, Nadi Bay<br>
+              Fiji Islands
+            </address>
+          </div>
+          <div class="reveal reveal-delay-1 mb-12">
+            <h3 class="font-display text-2xl mb-4">Reach Us Directly</h3>
+            <p class="text-[var(--foreground-muted)]">
+              <a href="tel:+6791234567" class="hover:text-[var(--turquoise)] transition-colors">+679 123 4567</a><br>
+              <a href="mailto:bula@kindredjourneys.com" class="hover:text-[var(--turquoise)] transition-colors">bula@kindredjourneys.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--ocean-deep)] pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div class="lg:col-span-2">
+          <a href="#hero" class="font-display text-2xl font-semibold tracking-wide text-[var(--white)]">
+            <span class="text-[var(--gold)]">Kindred</span> Journeys
+          </a>
+          <p class="text-[var(--white)]/60 mt-4 max-w-md leading-relaxed">
+            Transforming travel into a force for good. Every journey supports local communities and preserves the pristine beauty of Fiji's Coral Coast.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg mb-4 text-[var(--white)]">Explore</h4>
+          <ul class="space-y-3">
+            <li><a href="#hero" class="text-[var(--white)]/60 hover:text-[var(--gold)] transition-colors">Home</a></li>
+            <li><a href="#about" class="text-[var(--white)]/60 hover:text-[var(--gold)] transition-colors">About Us</a></li>
+            <li><a href="#services" class="text-[var(--white)]/60 hover:text-[var(--gold)] transition-colors">Our Services</a></li>
+            <li><a href="#gallery" class="text-[var(--white)]/60 hover:text-[var(--gold)] transition-colors">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-lg mb-4 text-[var(--white)]">Stay Connected</h4>
+          <p class="text-[var(--white)]/60 text-sm mb-4">Subscribe for stories from Fiji and impact updates.</p>
+          <form class="flex gap-2" id="newsletterForm">
+            <input type="email" placeholder="Your email" class="form-input flex-1 text-sm py-2 px-3 bg-[var(--white)]/10 border-[var(--white)]/20 text-[var(--white)]" required>
+            <button type="submit" class="btn-gold py-2 px-4 text-sm">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-[var(--white)]/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-[var(--white)]/40 text-sm">
+          2026 Kindred Journeys. All rights reserved. Fiji Islands.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const revealElements = document.querySelectorAll('.reveal');
+    const heroVideo = document.querySelector('.hero-video');
+    const fallbackBg = document.getElementById('fallbackBg');
+
+    let menuOpen = false;
+
+    // Video fallback
+    if (heroVideo) {
+      heroVideo.addEventListener('error', function() {
+        this.style.display = 'none';
+        if (fallbackBg) fallbackBg.style.display = 'block';
+      });
+    }
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('active', menuOpen);
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      
+      const lines = menuToggle.querySelectorAll('span');
+      if (menuOpen) {
+        lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+        lines[2].style.width = '24px';
+      } else {
+        lines[0].style.transform = '';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = '';
+        lines[2].style.width = '16px';
+      }
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (menuOpen) toggleMenu();
+      });
+    });
+
+    // Navbar scroll effect
+    function handleScroll() {
+      const currentScroll = window.pageYOffset;
+      const heroSection = document.getElementById('hero');
+      const heroHeight = heroSection ? heroSection.offsetHeight : 600;
+      
+      if (currentScroll > heroHeight - 100) {
+        navbar.style.background = 'rgba(26, 74, 94, 0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.pageYOffset - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Progress bar animation
+    const progressBars = document.querySelectorAll('.progress-bar');
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = width; }, 100);
+          progressObserver.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    progressBars.forEach(bar => progressObserver.observe(bar));
+
+    // Gallery Filter
+    const galleryFilters = document.querySelectorAll('.gallery-filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    galleryFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        galleryFilters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+            item.style.opacity = '1';
+          } else {
+            item.style.opacity = '0';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    let currentImageIndex = 0;
+    const galleryImages = [];
+
+    galleryItems.forEach((item, index) => {
+      const img = item.querySelector('img');
+      const title = item.querySelector('.gallery-overlay p:first-child')?.textContent || '';
+      const desc = item.querySelector('.gallery-overlay p:last-child')?.textContent || '';
+      
+      galleryImages.push({ src: img.src, alt: img.alt, title: title, desc: desc });
+      
+      item.addEventListener('click', () => {
+        currentImageIndex = index;
+        openLightbox();
+      });
+    });
+
+    function openLightbox() {
+      const image = galleryImages[currentImageIndex];
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightboxTitle.textContent = image.title;
+      lightboxDesc.textContent = image.desc;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
+    document.querySelector('.lightbox-prev')?.addEventListener('click', () => {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      openLightbox();
+    });
+    document.querySelector('.lightbox-next')?.addEventListener('click', () => {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      openLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length; openLightbox(); }
+      if (e.key === 'ArrowRight') { currentImageIndex = (currentImageIndex + 1) % galleryImages.length; openLightbox(); }
+    });
+
+    // Form submission
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending...';
+      setTimeout(() => { btn.textContent = 'Message Sent!'; }, 1500);
+    });
+
+    handleScroll();
+  </script>
+</body>
+</html>
